@@ -61,6 +61,32 @@ The reader is strict so that an agent's mistakes come back as instructions. It c
 
 ## Design
 
+What runs, and what talks to what:
+
+```mermaid
+flowchart LR
+    player(["Player's browser"])
+    agent(["AI agent"])
+    elevenlabs(["ElevenLabs"])
+
+    subgraph apuntador["Apuntador, on your computer"]
+        stage["Stage<br/>web player and HTTP API"]
+        tools["Authoring tools<br/>MCP server"]
+        stories[("stories/<br/>YAML files")]
+        kept[("var/<br/>recordings and casting")]
+    end
+
+    player -- "plays a story" --> stage
+    agent -- "writes a story" --> stories
+    agent -- "checks it" --> tools
+    stage -- "reads" --> stories
+    tools -- "reads" --> stories
+    stage -- "keeps" --> kept
+    stage -- "designs voices, performs lines" --> elevenlabs
+```
+
+In the code, the packages depend on each other like this:
+
 ```mermaid
 flowchart LR
     stage["apps/stage<br/>web player, HTTP API, /mcp"] --> application
