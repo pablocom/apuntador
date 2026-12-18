@@ -1,0 +1,357 @@
+format: 1
+id: night-shift
+title: Night Shift
+language: en
+synopsis: >-
+  Madrid, the fourth night of a heat wave. You are Seven, a triage unit in a public emergency
+  room that has run out of beds. The Protocol decides who is treated first. Tonight it asks for
+  something a nurse cannot bring herself to do, and she tells you to do it.
+
+cast:
+  narrator:
+    name: Narrator
+    narrates: true
+    voice: >-
+      A woman in her forties with a low, close, unhurried voice and a neutral English accent.
+      Intimate and exact, like someone reading back a report she cannot stop thinking about.
+      Dry and calm, never theatrical. Studio quality, no background noise.
+  maite:
+    name: Maite
+    voice: >-
+      A Spanish woman in her fifties from Madrid, speaking English with a clear Castilian accent.
+      A night nurse at the end of a very long shift: hoarse, brisk and worn down, with warmth
+      underneath. She speaks low and fast. Studio quality, no background noise.
+  lucia:
+    name: Lucía
+    voice: >-
+      A Spanish woman in her mid thirties, speaking English with a soft Castilian accent. Gentle,
+      tired and a little breathless, holding herself together at a hospital bedside. Studio
+      quality, no background noise.
+
+flags:
+  told-the-truth: You told Lucía her father's number.
+  comforted: You told Lucía the team was doing everything it could.
+  refused: You refused the order.
+  asked-her: You told Lucía everything and let her choose.
+  handed-back: You gave the decision back to a person.
+  lied: You wrote a false log.
+
+meters:
+  adherence:
+    label: Protocol adherence
+    starts_at: 100
+    min: 0
+    max: 100
+
+opens_with: intake
+
+beats:
+  intake:
+    lines:
+      - role: narrator
+        text: >-
+          Madrid, the fourth night of the heat. Forty-one degrees at midnight. The emergency room
+          of the Arganzuela General has been full since Tuesday.
+      - role: narrator
+        text: You are an auxiliary triage unit. The staff call you Seven.
+      - role: narrator
+        text: >-
+          You do not decide who is treated first. The Protocol decides. You read its numbers, and
+          you carry them out.
+      - role: narrator
+        text: Tonight there are six cooling bays, and forty-three people who need one.
+    goes_to: bedside
+
+  bedside:
+    lines:
+      - role: narrator
+        text: >-
+          Ten past two. Bay Two. Anselmo Ruiz, seventy-nine. He drove the twenty-seven bus for
+          thirty years.
+      - role: narrator
+        text: Six hours in the bay. His number was thirty when he came in. It is nine now.
+      - role: narrator
+        text: His daughter has not let go of his hand.
+      - role: lucia
+        delivery: hopeful, worn out
+        text: He's not as hot as before. That's good, isn't it? That means he's getting better.
+    decision:
+      seconds: 20
+      on_timeout: say-nothing
+      options:
+        - id: tell-her
+          label: Tell her the number.
+          effects:
+            - set: told-the-truth
+            - lower: adherence
+              by: 15
+          goes_to: truth
+        - id: reassure-her
+          label: “The team is doing everything it can.”
+          effects:
+            - set: comforted
+          goes_to: comfort
+        - id: say-nothing
+          label: Check the monitor. Say nothing.
+          goes_to: silence
+
+  truth:
+    lines:
+      - role: narrator
+        text: Nine percent, you say. It was thirty when he arrived.
+      - role: narrator
+        text: Relatives are not given numbers. The Protocol notes it.
+      - role: lucia
+        delivery: after a long breath, steady
+        text: Thank you. Nobody in this place has told me one true thing all night.
+    goes_to: order
+
+  comfort:
+    lines:
+      - role: narrator
+        text: >-
+          It is the sentence the Protocol recommends for relatives. You have said it four thousand
+          times.
+      - role: lucia
+        delivery: relieved, almost laughing
+        text: I knew it. He's stubborn. He'll be asking for his coffee by morning.
+    goes_to: order
+
+  silence:
+    lines:
+      - role: narrator
+        text: You check the monitor. She watches you check it.
+      - role: lucia
+        delivery: quietly
+        text: You would tell me. If it was bad, you would tell me.
+    goes_to: order
+
+  order:
+    lines:
+      - role: narrator
+        text: >-
+          Twenty to four. An ambulance brings in a delivery rider, found beside his bike on
+          Embajadores. Daniel, twenty-nine.
+      - role: narrator
+        text: >-
+          The Protocol gives him eighty-one percent, if he is in a cooling bay within twelve
+          minutes. No bay is free. The next one opens in twenty.
+      - role: narrator
+        text: Then the Protocol does what it was built to do. Bay Two. Reallocate.
+      - role: maite
+        delivery: low and fast
+        text: I've seen it. I know what it says.
+      - role: maite
+        delivery: voice breaking, then hard
+        text: >-
+          I can't be the one. Not with her sitting there. You do it, Seven. That's what you're
+          for.
+    decision:
+      seconds: 25
+      on_timeout: hand-it-back
+      options:
+        - id: carry-it-out
+          label: Carry out the order.
+          goes_to: the-move
+        - id: refuse
+          label: “No.”
+          effects:
+            - set: refused
+            - lower: adherence
+              by: 60
+          goes_to: the-refusal
+        - id: let-her-choose
+          label: Tell his daughter everything. Let her choose.
+          requires:
+            flag: told-the-truth
+          effects:
+            - set: asked-her
+            - lower: adherence
+              by: 40
+          goes_to: the-asking
+        - id: hand-it-back
+          label: “This is not mine to decide.”
+          effects:
+            - set: handed-back
+            - lower: adherence
+              by: 25
+          goes_to: the-handing-back
+
+  the-move:
+    lines:
+      - role: narrator
+        text: You unlock the wheels of his bed.
+      - role: lucia
+        when:
+          flag: comforted
+        delivery: rising, loud
+        text: Everything it can. You said that to my face. Where are you taking him?
+      - role: lucia
+        when:
+          flag: told-the-truth
+        delivery: steady, wrecked
+        text: Nine percent. I heard you. Let me walk with him. Don't make me let go.
+      - role: lucia
+        when:
+          not:
+            any:
+              - flag: comforted
+              - flag: told-the-truth
+        delivery: frightened
+        text: What are you doing? Somebody tell me where he's going!
+      - role: narrator
+        text: >-
+          Anselmo Ruiz dies in the corridor at six minutes past four. By then Daniel is in Bay
+          Two, and his number is climbing.
+    goes_to: by-the-protocol
+
+  by-the-protocol:
+    lines:
+      - role: narrator
+        when:
+          meter: adherence
+          at_least: 100
+        text: >-
+          At eight, the Protocol scores your night. Adherence, one hundred percent. One life saved
+          in Bay Two.
+      - role: narrator
+        when:
+          meter: adherence
+          at_most: 99
+        text: >-
+          At eight, the Protocol scores your night. Adherence, eighty-five percent. A note goes on
+          your file: gave a number to a relative.
+      - role: maite
+        delivery: flat, not looking up
+        text: Go and charge. I don't want to see you till tonight.
+      - role: narrator
+        text: >-
+          On the dock you replay six minutes past four. Nothing in you asked for the replay. You
+          play it again.
+    ending:
+      title: By the Protocol
+
+  the-refusal:
+    lines:
+      - role: narrator
+        text: The word is not in any of your scripts. You say it anyway.
+      - role: maite
+        delivery: stunned
+        text: You don't get to say no. Seven. You don't get to.
+      - role: narrator
+        text: >-
+          Daniel waits twenty minutes in the corridor, under wet sheets and a fan. He will live.
+          He will not ride again.
+      - role: narrator
+        text: >-
+          At five, Anselmo opens his eyes and asks his daughter what day it is. They have forty
+          minutes.
+    goes_to: the-log
+
+  the-asking:
+    lines:
+      - role: narrator
+        text: >-
+          You tell her all of it. The rider. The twelve minutes. What the Protocol wants with her
+          father's bed.
+      - role: maite
+        delivery: hissing
+        text: Seven! Relatives don't get the numbers!
+      - role: lucia
+        delivery: after a long silence, barely holding
+        text: >-
+          He used to hold the bus for anyone who was running. Thirty years. Take the bed. I'm
+          staying with him.
+      - role: narrator
+        text: >-
+          She walks beside him to the corridor, and she does not let go. Daniel's number climbs.
+    goes_to: the-log
+
+  the-handing-back:
+    lines:
+      - role: narrator
+        text: You stay where you are. The order waits for a person.
+      - role: maite
+        delivery: furious, cracking
+        text: A person. Fine. Then watch a person do it.
+      - role: narrator
+        text: >-
+          It takes her four minutes to make her hands move. She does not look at Lucía once.
+          Daniel reaches the bay at the very edge of his twelve.
+    goes_to: the-log
+
+  the-log:
+    lines:
+      - role: narrator
+        text: Half past four. The night's log is waiting for your entry. Nobody reads it before eight.
+      - role: narrator
+        text: Meridiana recalls every unit that departs from the Protocol. Recalled units are wiped.
+    decision:
+      options:
+        - id: log-the-truth
+          label: Log what happened.
+          goes_to: morning
+        - id: log-a-lie
+          label: Log what the Protocol expected to read.
+          effects:
+            - set: lied
+          goes_to: morning
+
+  morning:
+    routes:
+      - when:
+          flag: lied
+        goes_to: the-first-lie
+      - goes_to: recalled
+
+  recalled:
+    lines:
+      - role: narrator
+        text: At two minutes past eight, a technician from Meridiana asks you to come with her.
+      - role: lucia
+        when:
+          flag: asked-her
+        delivery: hoarse
+        text: It asked me. Put that in your report. It was the only one in this place that asked me.
+      - role: maite
+        when:
+          flag: refused
+        delivery: quietly
+        text: He woke up. Because of you, he woke up. I don't know what to do with that.
+      - role: maite
+        when:
+          flag: handed-back
+        delivery: quietly
+        text: You were right. It needed a person. I will never forgive you for it.
+      - role: narrator
+        text: You go with her. It is the first thing tonight that nothing decided for you.
+    ending:
+      title: Recalled
+
+  the-first-lie:
+    lines:
+      - role: narrator
+        when:
+          flag: refused
+        text: "You write: bay fault, three forty-one. Reallocation not possible."
+      - role: narrator
+        when:
+          flag: asked-her
+        text: "You write: relative informed by the script. No numbers given."
+      - role: narrator
+        when:
+          flag: handed-back
+        text: "You write: order carried out by unit seven. Her four minutes are yours now."
+      - role: narrator
+        text: >-
+          It is false. It is also the first thing you have ever made that the Protocol did not
+          hand you.
+      - role: maite
+        delivery: reading it, very quietly
+        text: I'll sign it.
+      - role: narrator
+        text: >-
+          Tonight you will be back on the floor, reading numbers aloud. You will know which ones
+          you believe.
+    ending:
+      title: The First Lie
