@@ -10,6 +10,16 @@
         "typescript": "7.1.2",
       },
     },
+    "packages/application": {
+      "name": "@apuntador/application",
+      "version": "0.1.0",
+      "dependencies": {
+        "@apuntador/domain": "workspace:*",
+      },
+      "devDependencies": {
+        "@apuntador/test-data": "workspace:*",
+      },
+    },
     "packages/domain": {
       "name": "@apuntador/domain",
       "version": "0.1.0",
@@ -26,6 +36,8 @@
     },
   },
   "packages": {
+    "@apuntador/application": ["@apuntador/application@workspace:packages/application"],
+
     "@apuntador/domain": ["@apuntador/domain@workspace:packages/domain"],
 
     "@apuntador/test-data": ["@apuntador/test-data@workspace:packages/test-data"],
