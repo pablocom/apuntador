@@ -1,0 +1,13 @@
+{
+  "name": "@apuntador/test-data",
+  "version": "0.1.0",
+  "description": "Builders for the stories that tests need.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@apuntador/domain": "workspace:*"
+  }
+}

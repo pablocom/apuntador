@@ -1,0 +1,26 @@
+{
+  "name": "apuntador",
+  "description": "A stage for interactive stories: written as YAML, voiced by ElevenLabs, with MCP tools for the agents that write them.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "start": "bun apps/stage/src/main.ts",
+    "dev": "NODE_ENV=development bun --hot apps/stage/src/main.ts",
+    "mcp": "bun apps/mcp/src/main.ts",
+    "test": "bun test",
+    "typecheck": "bun check && bun check -p packages/domain",
+    "lint": "biome lint .",
+    "format": "bun fmt",
+    "verify": "bun fmt --check && bun run lint && bun run typecheck && bun test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/bun": "^1.4.5",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@apuntador/domain",
+  "version": "0.1.0",
+  "description": "Stories, how a draft is read into one, and playthroughs. No I/O.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@apuntador/test-data": "workspace:*"
+  }
+}
