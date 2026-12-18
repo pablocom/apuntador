@@ -1,0 +1,20 @@
+{
+  "name": "@apuntador/stage",
+  "version": "0.1.0",
+  "description": "The web player, its HTTP API and the MCP endpoint.",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@apuntador/application": "workspace:*",
+    "@apuntador/authoring": "workspace:*",
+    "@apuntador/domain": "workspace:*",
+    "@apuntador/elevenlabs": "workspace:*",
+    "@apuntador/files": "workspace:*",
+    "@fontsource-variable/alegreya": "^5.3.1",
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@modelcontextprotocol/sdk": "1.32.3"
+  },
+  "devDependencies": {
+    "@apuntador/test-data": "workspace:*"
+  }
+}

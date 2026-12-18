@@ -19,6 +19,23 @@
         "@modelcontextprotocol/sdk": "1.32.3",
       },
     },
+    "apps/stage": {
+      "name": "@apuntador/stage",
+      "version": "0.1.0",
+      "dependencies": {
+        "@apuntador/application": "workspace:*",
+        "@apuntador/authoring": "workspace:*",
+        "@apuntador/domain": "workspace:*",
+        "@apuntador/elevenlabs": "workspace:*",
+        "@apuntador/files": "workspace:*",
+        "@fontsource-variable/alegreya": "^5.3.1",
+        "@fontsource/alegreya-sans": "^5.3.1",
+        "@modelcontextprotocol/sdk": "1.32.3",
+      },
+      "devDependencies": {
+        "@apuntador/test-data": "workspace:*",
+      },
+    },
     "packages/application": {
       "name": "@apuntador/application",
       "version": "0.1.0",
@@ -91,6 +108,8 @@
 
     "@apuntador/mcp": ["@apuntador/mcp@workspace:apps/mcp"],
 
+    "@apuntador/stage": ["@apuntador/stage@workspace:apps/stage"],
+
     "@apuntador/test-data": ["@apuntador/test-data@workspace:packages/test-data"],
 
     "@biomejs/biome": ["@biomejs/biome@2.6.11", "", { "optionalDependencies": { "@biomejs/cli-android-arm64": "2.6.11", "@biomejs/cli-android-x64": "2.6.11", "@biomejs/cli-darwin-arm64": "2.6.11", "@biomejs/cli-darwin-x64": "2.6.11", "@biomejs/cli-linux-arm64": "2.6.11", "@biomejs/cli-linux-arm64-musl": "2.6.11", "@biomejs/cli-linux-x64": "2.6.11", "@biomejs/cli-linux-x64-musl": "2.6.11", "@biomejs/cli-win32-arm64": "2.6.11", "@biomejs/cli-win32-x64": "2.6.11" }, "bin": { "biome": "bin/biome" } }, "sha512-wq+B0OXvf8+cCQZmkkxA86PGQnzoDnfi5H3fKGMxVSR01eM9ujMHddkTbxGjt1uiUey/H7R6+7NJo7Z6HMY3uA=="],
@@ -116,6 +135,10 @@
     "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.6.11", "", { "os": "win32", "cpu": "x64" }, "sha512-437Nx3EftvyX0c6HwOPmtehmgjLR5sROsNEilp7sb+6rUmYPTjItsC6AG+Cuhp/xbgi0deMQ9+lyo1CKvxwHJQ=="],
 
     "@elevenlabs/elevenlabs-js": ["@elevenlabs/elevenlabs-js@2.85.0", "", { "dependencies": { "ws": "^8.18.3" } }, "sha512-Inlk+07nNcZ6eXo8NhnVRmiUtwcdI9xhFJfyB4a1K4oD7obuTVloLO4JY5K1HurBeh+B7Ncf/gw9Bp0LMw7Z4w=="],
+
+    "@fontsource-variable/alegreya": ["@fontsource-variable/alegreya@5.3.1", "", {}, "sha512-1aL3S6FZfgg6ITpoqMmYz726j9AbE/ShtDuDsMCWYqPasdKIjMZ8dAQCI3rHHL0K8dMxyUNBWXUarbXkCmhqDQ=="],
+
+    "@fontsource/alegreya-sans": ["@fontsource/alegreya-sans@5.3.1", "", {}, "sha512-EH/iPckWBdlqaMAmm3nnr8JSa/7uFQ+3SzEpSM9ATPz7tHI06Ik4NPkYS/U3c7SpS3GAU3LBR6i4qADLPnChKg=="],
 
     "@hono/node-server": ["@hono/node-server@2.1.13", "", { "peerDependencies": { "hono": "^4 || ^5.0.0-0" } }, "sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw=="],
 
