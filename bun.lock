@@ -10,6 +10,15 @@
         "typescript": "7.1.2",
       },
     },
+    "apps/mcp": {
+      "name": "@apuntador/mcp",
+      "version": "0.1.0",
+      "dependencies": {
+        "@apuntador/authoring": "workspace:*",
+        "@apuntador/files": "workspace:*",
+        "@modelcontextprotocol/sdk": "1.32.3",
+      },
+    },
     "packages/application": {
       "name": "@apuntador/application",
       "version": "0.1.0",
@@ -79,6 +88,8 @@
     "@apuntador/elevenlabs": ["@apuntador/elevenlabs@workspace:packages/elevenlabs"],
 
     "@apuntador/files": ["@apuntador/files@workspace:packages/files"],
+
+    "@apuntador/mcp": ["@apuntador/mcp@workspace:apps/mcp"],
 
     "@apuntador/test-data": ["@apuntador/test-data@workspace:packages/test-data"],
 

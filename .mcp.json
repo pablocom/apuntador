@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "apuntador": {
+      "type": "stdio",
+      "command": "bun",
+      "args": ["apps/mcp/src/main.ts"]
+    }
+  }
+}

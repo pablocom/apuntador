@@ -1,0 +1,12 @@
+{
+  "name": "@apuntador/mcp",
+  "version": "0.1.0",
+  "description": "The authoring MCP server over stdio.",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@apuntador/authoring": "workspace:*",
+    "@apuntador/files": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.3"
+  }
+}
