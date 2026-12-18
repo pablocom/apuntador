@@ -1,0 +1,14 @@
+{
+  "name": "@apuntador/elevenlabs",
+  "version": "0.1.0",
+  "description": "Voices performed and designed by ElevenLabs.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@apuntador/application": "workspace:*",
+    "@elevenlabs/elevenlabs-js": "2.85.0"
+  }
+}
