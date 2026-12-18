@@ -1,0 +1,18 @@
+{
+  "name": "@apuntador/files",
+  "version": "0.1.0",
+  "description": "Stories, recordings and castings kept as files.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@apuntador/application": "workspace:*",
+    "@apuntador/domain": "workspace:*",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@apuntador/test-data": "workspace:*"
+  }
+}
