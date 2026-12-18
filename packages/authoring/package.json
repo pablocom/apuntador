@@ -1,0 +1,20 @@
+{
+  "name": "@apuntador/authoring",
+  "version": "0.1.0",
+  "description": "The MCP server that helps an agent write a story.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@apuntador/application": "workspace:*",
+    "@apuntador/domain": "workspace:*",
+    "@apuntador/files": "workspace:*",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@apuntador/test-data": "workspace:*"
+  }
+}
